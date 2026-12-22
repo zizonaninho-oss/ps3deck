@@ -31,6 +31,7 @@ jobs:
           RSXKIT: /tmp/rsxkit
         run: |
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
+          sed -i 's/ioPadData/padData/g' source/platform/platform_ps3_pad.c
           make clean test
           make pkg RSXKIT="$RSXKIT"
       - uses: actions/upload-artifact@v4
