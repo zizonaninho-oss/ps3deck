@@ -41,3 +41,9 @@ jobs:
             build/PS3Deck.pkg
             build/PS3Deck.gnpdrm.pkg
             build/pkg/USRDIR/EBOOT.BIN
+                  - uses: actions/upload-artifact@v4
+        with:
+          name: headers
+          path: |
+            /usr/local/ps3dev/ppu/include/codec
+            /usr/local/ps3dev/ppu/include/sysmodule
