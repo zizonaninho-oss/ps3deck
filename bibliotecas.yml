@@ -1,0 +1,17 @@
+name: Listar bibliotecas
+on: [push, workflow_dispatch]
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar SDK e listar
+        run: |
+          curl -fL -o sdk.tgz https://github.com/ps3dev/ps3dev/releases/download/nightly-2026-11-16/ps3dev-linux-X64.tar.gz
+          echo "1d4a518cd0afc05dd75246d71ca016d8f8aa918ba3ec452ba92b865137afe054  sdk.tgz" | sha256sum -c -
+          tar xzf sdk.tgz
+          find ps3dev -name '*.a' -o -name '*.h' | grep -iE 'ssl|tls|http|curl|crypt|net|srtp|opus' | sort > bibliotecas.txt
+          cat bibliotecas.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bibliotecas
+          path: bibliotecas.txt
